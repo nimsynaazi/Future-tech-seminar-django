@@ -1,0 +1,8 @@
+venv/
+.venv/
+myenv/
+__pycache__/
+db.sqlite3
+.env
+media/
+seminar_images/

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+  <div class="dashboard-header">
+    <h2>All Seminars</h2>
+    <a href="{% url 'create_seminar' %}" class="btn btn-primary">Create Seminar</a>
+  </div>
+
+  <div class="seminar-grid">
+    {% for seminar in seminars %}
+    <div class="seminar-card">
+      <img src="{{ seminar.image.url }}" alt="{{ seminar.heading }}" class="seminar-image">
+      <h3>{{ seminar.heading }}</h3>
+      <p>{{ seminar.content }}</p>
+      <small>Posted by {{ seminar.student.first_name|default:seminar.student.username }}</small>
+    </div>
+    {% empty %}
+    <p>No seminars posted yet. Be the first!</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

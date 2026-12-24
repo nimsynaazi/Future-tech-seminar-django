@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1 id="mainTitle">FutureTech Student Seminar 2026</h1>
+    <p class="hero-sub">Explore web development, AI, and future technology.</p>
+    <p class="hero-meta">20 August 2026 &nbsp;|&nbsp; 9:00 AM &nbsp;|&nbsp; Kochi, Kerala</p>
+    <div class="hero-buttons">
+      <button class="btn" onclick="changeTitle()">Change Title</button>
+      <button class="btn btn-outline" onclick="highlightEvent()">Highlight Event</button>
+      <button class="btn btn-outline" onclick="resetHero()">Reset</button>
+    </div>
+  </div>
+  <img src="{% static 'image/seminar.jpg' %}" alt="Students attending the FutureTech seminar in a modern auditorium"
+    class="hero-image">
+</section>
+
+<section id="about" class="section">
+  <h2>What Is FutureTech?</h2>
+  <div class="about-grid">
+    <article class="info-box">
+      <h3>Purpose</h3>
+      <p>FutureTech 2026 introduces students to the technologies shaping the next decade:
+        modern web development, artificial intelligence, cloud computing, and cyber security.
+        Every session mixes a short talk with a hands-on demo.</p>
+    </article>
+    <article class="info-box">
+      <h3>Who Should Attend</h3>
+      <p>Undergraduate and diploma students of Computer Science, IT and Electronics,
+        plus first-year developers who want a practical starting point in the industry.
+        No prior experience is required.</p>
+    </article>
+    <article class="info-box">
+      <h3>Date, Time &amp; Venue</h3>
+      <p><strong>Date:</strong> 20 August 2026<br>
+        <strong>Time:</strong> 9:00 AM &ndash; 4:30 PM<br>
+        <strong>Venue:</strong> Techno Convention Hall, Kochi
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="speakers" class="section section-alt">
+  <h2>Meet the Speakers</h2>
+  <div class="speaker-grid">
+    <article class="card">
+      <img src="{% static 'image/speaker1.jpg' %}" alt="Portrait of speaker Dr. Anjali Menon">
+      <h3> Anjali Menon</h3>
+      <p class="job-title">Lead Front-End Engineer, NovaSoft</p>
+      <p class="topic">Topic: Building Fast, Accessible Interfaces</p>
+      <p>Anjali has shipped design systems used by millions of users and teaches
+        students how to write clean, semantic HTML and CSS.</p>
+    </article>
+    <article class="card">
+      <img src="{% static 'image/speaker2.jpg' %}" alt="Portrait of speaker Rahul Varghese">
+      <h3>Rahul Varghese</h3>
+      <p class="job-title">AI Research Engineer, DeepLabs</p>
+      <p class="topic">Topic: Practical Machine Learning for Beginners</p>
+      <p>Rahul explains how modern AI models are trained and shows simple projects
+        students can build in a weekend.</p>
+    </article>
+    <article class="card">
+      <img src="{% static 'image/speaker3.jpg' %}" alt="Portrait of speaker Meera Krishnan">
+      <h3>Meera Krishnan</h3>
+      <p class="job-title">Cyber Security Analyst, SafeGrid</p>
+      <p class="topic">Topic: Staying Secure on the Modern Web</p>
+      <p>Meera walks through real-world attacks and the everyday habits that keep
+        student projects and personal data safe.</p>
+    </article>
+  </div>
+</section>
+
+<section id="schedule" class="section">
+  <h2>Seminar Schedule</h2>
+  <div class="schedule-buttons">
+    <button class="btn btn-outline" id="toggleBtn" onclick="toggleSchedule()">Hide Schedule</button>
+  </div>
+  <div id="scheduleDetails" class="schedule-list">
+    <div class="schedule-item">
+      <span class="schedule-time">09:00 AM</span>
+      <span class="schedule-title">Registration &amp; Welcome Kit</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">09:45 AM</span>
+      <span class="schedule-title">Opening Keynote: The Next Decade of Tech</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">11:00 AM</span>
+      <span class="schedule-title">Session 1: Modern Front-End Development</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">12:15 PM</span>
+      <span class="schedule-title">Lunch &amp; Networking Break</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">01:30 PM</span>
+      <span class="schedule-title">Session 2: Practical Machine Learning</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">02:45 PM</span>
+      <span class="schedule-title">Session 3: Web Security Essentials</span>
+    </div>
+    <div class="schedule-item">
+      <span class="schedule-time">04:00 PM</span>
+      <span class="schedule-title">Panel Discussion &amp; Certificates</span>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="section section-alt">
+  <div class="register-layout">
+    <div class="register-intro">
+      <h2>Reserve Your Seat</h2>
+      <p>Fill in your details to confirm your spot at the FutureTech Student Seminar on 20 August in Kochi.</p>
+      <p id="registrationMessage" class="registration-message">{% if error %}{{ error }}{% endif %}</p>
+    </div>
+
+    <div class="register-form-wrap">
+      {% if user.is_authenticated %}
+      <p>You're already registered and logged in as <strong>{{ user.first_name|default:user.username }}</strong>.</p>
+      <a href="{% url 'dashboard' %}" class="btn btn-primary btn-block">Go to Dashboard</a>
+      {% else %}
+      <form method="POST" action="{% url 'register' %}">
+        {% csrf_token %}
+        <div class="field">
+          <label for="studentName">Student Name</label>
+          <input type="text" id="studentName" name="studentName" required>
+        </div>
+        <div class="field">
+          <label for="studentEmail">Email Address</label>
+          <input type="email" id="studentEmail" name="studentEmail" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <div class="field">
+          <label for="collegeName">College</label>
+          <input type="text" id="collegeName" name="collegeName" required>
+        </div>
+        <div class="field">
+          <label for="course">Course</label>
+          <select id="course" name="course">
+            <option value="" disabled selected>Select your course</option>
+            <option value="B.Tech Computer Science">B.Tech Computer Science</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+            <option value="MCA">MCA</option>
+            <option value="M.Sc Computer Science">M.Sc Computer Science</option>
+            <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+          <button type="reset" class="btn btn-ghost btn-block">Clear</button>
+        </div>
+      </form>
+      <p>Already registered? <a href="{% url 'login' %}">Log in</a></p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
